@@ -1,0 +1,68 @@
+.app-logo {
+    max-width: 120px; 
+    height: auto;
+    margin: 20px auto 10px; 
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.aiep-logo {
+    max-width: 200px;
+    height: auto;
+    margin: 10px auto;
+    display: block;
+}
+
+.app-title {
+    color: var(--ion-color-primary);
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0 5px 0;
+}
+
+.app-subtitle {
+    color: var(--ion-color-medium);
+    font-size: 1.1rem;
+    margin: 0 0 20px 0;
+}
+
+ion-card {
+    margin: 16px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+ion-card-content {
+    text-align: left;
+}
+
+ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+}
+
+// Estilo consistente para ion-list con el nuevo tema
+ion-list {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08), 0 2px 6px rgba(59, 130, 246, 0.05);
+    margin: 8px 12px;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    backdrop-filter: blur(10px);
+    
+    // Transición suave
+    transition: all 0.3s ease;
+    
+    // Efecto hover sutil
+    &:hover {
+        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.1), 0 3px 8px rgba(59, 130, 246, 0.08);
+        transform: translateY(-1px);
+    }
+}

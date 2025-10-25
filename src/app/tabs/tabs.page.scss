@@ -1,0 +1,13 @@
+// Centrar el FAB en la barra de pestañas
+ion-tab-bar {
+  .empty-tab {
+    // Hace que el espacio para el FAB sea transparente y del mismo tamaño
+    min-width: 60px; // Ajusta este valor si tu FAB tiene un tamaño diferente
+    min-height: 50px;
+  }
+}
+
+// Eleva el FAB ligeramente sobre la barra para el efecto flotante
+ion-fab {
+  margin-bottom: 20px; 
+}

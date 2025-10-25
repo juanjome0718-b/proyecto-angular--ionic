@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="add-circle-outline"></ion-icon> Nueva Tarea
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="saveTask()" [disabled]="!newTask.title">
+        <ion-icon name="save-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Nueva Tarea</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <div class="ion-padding">
+
+    <ion-list lines="full" class="form-card">
+      
+      <ion-item>
+        <ion-input
+          label="Título de la Tarea *"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.title"
+          placeholder="Ej: Llamar al cliente A"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-textarea
+          label="Descripción / Notas"
+          label-placement="floating"
+          rows="3"
+          color="primary"
+          [(ngModel)]="newTask.description"
+          placeholder="Detalles adicionales...">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Categoría"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.category"
+          interface="popover">
+          
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">
+            {{ cat | titlecase }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Prioridad / Importancia"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.priority"
+          interface="popover">
+          
+          <ion-select-option *ngFor="let prio of priorities" [value]="prio.value">
+             {{ prio.label }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      
+      <ion-item lines="none">
+        <ion-select
+          label="Estado"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.status"
+          interface="popover">
+          
+          <ion-select-option value="pendiente">Pendiente</ion-select-option>
+          <ion-select-option value="completada">Completada</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+  </div>
+</ion-content>

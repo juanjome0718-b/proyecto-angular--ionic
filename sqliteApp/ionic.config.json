@@ -1,0 +1,7 @@
+{
+  "name": "sqliteApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

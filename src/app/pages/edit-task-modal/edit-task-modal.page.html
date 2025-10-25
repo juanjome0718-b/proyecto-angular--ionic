@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Editar Tarea</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="save()" [disabled]="!editableTask.title">
+        Guardar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-list lines="full">
+    <ion-item>
+      <ion-input 
+        label="Título *" 
+        labelPlacement="floating" 
+        [(ngModel)]="editableTask.title" 
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea 
+        label="Descripción" 
+        labelPlacement="floating" 
+        rows="3"
+        [(ngModel)]="editableTask.description">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-select 
+        label="Categoría" 
+        labelPlacement="floating" 
+        [(ngModel)]="editableTask.category" 
+        interface="popover">
+        <ion-select-option *ngFor="let cat of categories" [value]="cat">
+          {{ cat | titlecase }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-select 
+        label="Prioridad" 
+        labelPlacement="floating" 
+        [(ngModel)]="editableTask.priority" 
+        interface="popover">
+        <ion-select-option *ngFor="let prio of priorities" [value]="prio">
+          {{ prio | titlecase }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-select 
+        label="Estado" 
+        labelPlacement="floating" 
+        [(ngModel)]="editableTask.status" 
+        interface="popover">
+        <ion-select-option value="pendiente">Pendiente</ion-select-option>
+        <ion-select-option value="completada">Completada</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+</ion-content>

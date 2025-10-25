@@ -1,0 +1,145 @@
+.completed {
+    text-decoration: line-through;
+    color: var(--ion-color-medium);
+}
+
+.task-image-container {
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+.task-image {
+    max-width: 100%;
+    max-height: 150px; /* Limita la altura de la previsualización */
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+// Estilos para ion-select con mejor contraste usando variables CSS
+ion-select {
+    --color: var(--ion-text-color);
+    --placeholder-color: var(--ion-color-medium);
+    font-weight: 600;
+    
+    // Mejora el contraste del texto seleccionado
+    &.select-expanded {
+        --color: var(--ion-text-color);
+    }
+    
+    // Asegurar que el texto seleccionado sea visible
+    .select-text {
+        color: var(--ion-text-color) !important;
+        font-weight: 600 !important;
+    }
+    
+    // Estilo para cuando tiene valor seleccionado
+    &.has-value {
+        --color: var(--ion-text-color);
+    }
+    
+    // Estilo específico para el texto del valor seleccionado
+    .native-wrapper {
+        color: var(--ion-text-color) !important;
+    }
+}
+
+// Fondo de la página: Usa el color light modificado (#f5f5f5)
+ion-content {
+    --background: var(--ion-color-light); 
+}
+
+// Estilo mejorado para ion-list con el nuevo tema
+ion-list {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08), 0 2px 6px rgba(59, 130, 246, 0.05);
+    margin: 8px 12px;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+// Ítem de Tarea: Fondo blanco para que destaque del fondo de la página
+// Ítem de Tarea: Usar variables CSS dinámicas para mejor contraste
+ion-item {
+    --background: var(--ion-background-color); 
+    --color: var(--ion-text-color);
+    --border-color: var(--ion-color-light);
+    --padding-start: 0; // Quita el padding inicial para que el icono se vea en el borde
+    --inner-padding-end: 10px; // Pequeño padding a la derecha
+    
+    // Asegurar contraste en labels
+    ion-label {
+        color: var(--ion-text-color) !important;
+        
+        h2 {
+            color: var(--ion-text-color) !important;
+        }
+        
+        p {
+            color: var(--ion-color-medium) !important;
+        }
+    }
+    
+    // Mejorar contraste en badges y chips
+    ion-badge {
+        --color: #ffffff;
+    }
+    
+    ion-chip {
+        --color: var(--ion-text-color);
+        --background: var(--ion-color-light);
+    }
+    
+    ion-note {
+        color: var(--ion-color-medium) !important;
+    }
+}
+
+// El contenedor deslizante tendrá un radio sutil para un look moderno
+ion-item-sliding {
+    margin: 8px 10px; // Añade un margen para que se vean como tarjetas separadas
+    border-radius: 8px; // Bordes redondeados
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); // Sombra muy sutil
+}
+
+// Estilo para el estado de tarea completada (usa el nuevo color success)
+.completed-task {
+    opacity: 0.7; 
+    transition: opacity 0.3s ease;
+    .strikethrough {
+        text-decoration: line-through; 
+        color: var(--ion-color-medium); // El texto se vuelve gris
+    }
+}
+
+// Estilo para el ícono de estado (el círculo/check)
+ion-item ion-icon[slot="start"] {
+    margin-inline-start: 15px; 
+    cursor: pointer;
+    font-size: 1.6em; 
+}
+
+// Estilos para la metadada de la tarea (prioridad y categoría)
+.metadata {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+
+    ion-badge {
+      margin-right: 8px;
+      font-size: 0.7em;
+    }
+    ion-note {
+      font-size: 0.8em;
+    }
+    ion-icon[slot="end"] {
+      margin-left: auto; // Empuja el icono de imagen al final
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding-top: 50px;
+    ion-icon {
+        margin-bottom: 15px;
+    }
+}

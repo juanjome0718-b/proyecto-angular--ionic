@@ -1,0 +1,26 @@
+<ion-tabs>
+
+  <ion-tab-bar slot="bottom" color="primary" translucent="true">
+    
+    <ion-tab-button tab="tab1" href="/tabs/tab1">
+      <ion-icon name="list-outline"></ion-icon>
+      <ion-label>Tareas</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button class="empty-tab">
+      </ion-tab-button>
+
+    <ion-tab-button tab="tab3" href="/tabs/tab3">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <ion-label>Acerca de</ion-label>
+    </ion-tab-button>
+    
+  </ion-tab-bar>
+
+</ion-tabs>
+
+<ion-fab slot="fixed" vertical="bottom" horizontal="center">
+  <ion-fab-button (click)="createNewTask()" color="secondary" size="large">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

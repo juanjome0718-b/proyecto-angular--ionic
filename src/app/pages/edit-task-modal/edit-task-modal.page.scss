@@ -1,0 +1,56 @@
+// Estilos para ion-select con mejor contraste usando variables CSS
+ion-select {
+    --color: var(--ion-text-color);
+    --placeholder-color: var(--ion-color-medium);
+    font-weight: 600;
+    
+    // Mejora el contraste del texto seleccionado
+    &.select-expanded {
+        --color: var(--ion-text-color);
+    }
+    
+    // Asegurar que el texto seleccionado sea visible
+    .select-text {
+        color: var(--ion-text-color) !important;
+        font-weight: 600 !important;
+    }
+    
+    // Estilo para cuando tiene valor seleccionado
+    &.has-value {
+        --color: var(--ion-text-color);
+    }
+    
+    // Estilo específico para el texto del valor seleccionado
+    .native-wrapper {
+        color: var(--ion-text-color) !important;
+    }
+}
+
+// Estilo general del modal
+ion-content {
+    --background: var(--ion-color-light);
+}
+
+// Estilo para los items del formulario
+ion-item {
+    --background: var(--ion-background-color);
+    --color: var(--ion-text-color);
+    --border-color: var(--ion-color-light);
+    --inner-padding-end: 16px;
+    
+    // Asegurar contraste en labels
+    ion-label {
+        color: var(--ion-text-color) !important;
+    }
+    
+    // Mejorar contraste en inputs y textareas
+    ion-input, ion-textarea {
+        --color: var(--ion-text-color);
+        --placeholder-color: var(--ion-color-medium);
+    }
+    
+    // Mejorar contraste en botones dentro de items
+    ion-button {
+        --color: var(--ion-text-color);
+    }
+}
